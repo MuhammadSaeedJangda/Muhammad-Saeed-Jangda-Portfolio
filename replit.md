@@ -16,6 +16,10 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 - **API codegen**: Orval (from OpenAPI spec)
 - **Build**: esbuild (CJS bundle)
 
+## Portfolio Landing Page
+
+A complete standalone personal portfolio for Muhammad Saeed Jangda lives at `index.html` in the project root. It is a single self-contained file with all CSS and JavaScript inline and the profile photo embedded as a base64 data URI (~7.7 MB total). It can be opened directly in any browser or published as-is — no build step required.
+
 ## Key Commands
 
 - `pnpm run typecheck` — full typecheck across all packages
