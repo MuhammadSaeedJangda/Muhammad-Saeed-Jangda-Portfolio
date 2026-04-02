@@ -311,22 +311,47 @@ export function LandingPage() {
 
           <div className="grid md:grid-cols-3 gap-8">
             {[
-              { title: "Brand Identity Project", gradient: "from-blue-500 to-cyan-400" },
-              { title: "Social Media Campaign", gradient: "from-purple-500 to-pink-400" },
-              { title: "Web Design Project", gradient: "from-emerald-400 to-cyan-500" }
+              {
+                title: "Brand Identity Project",
+                label: "Branding & Logo Design",
+                img: "https://images.unsplash.com/photo-1626785774573-4b799315345d?w=700&h=420&fit=crop&auto=format",
+                overlay: "from-blue-900/70 via-[#0A1628]/50 to-[#0A1628]/80",
+              },
+              {
+                title: "Social Media Campaign",
+                label: "Content & Strategy",
+                img: "https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=700&h=420&fit=crop&auto=format",
+                overlay: "from-purple-900/70 via-[#0A1628]/50 to-[#0A1628]/80",
+              },
+              {
+                title: "Web Design Project",
+                label: "UI/UX & Front-End",
+                img: "https://images.unsplash.com/photo-1547658719-da2b51169166?w=700&h=420&fit=crop&auto=format",
+                overlay: "from-emerald-900/70 via-[#0A1628]/50 to-[#0A1628]/80",
+              }
             ].map((work, idx) => (
               <FadeInSection key={idx} className={`delay-[${(idx+1)*100}ms]`}>
                 <div className="group rounded-2xl bg-[#0A1628] border-2 border-transparent hover:border-[#00C6D7] transition-all duration-300 overflow-hidden card-hover flex flex-col h-full">
-                  <div className={`h-48 w-full bg-gradient-to-br ${work.gradient} opacity-80 group-hover:opacity-100 transition-opacity flex items-center justify-center`}>
-                    <div className="w-16 h-16 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 flex items-center justify-center">
-                      <div className="w-8 h-8 rounded bg-white/20 rotate-45" />
-                    </div>
+                  {/* Image thumbnail with gradient overlay */}
+                  <div className="h-52 w-full relative overflow-hidden">
+                    <img
+                      src={work.img}
+                      alt={work.title}
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <div className={`absolute inset-0 bg-gradient-to-t ${work.overlay} transition-opacity duration-300`} />
+                    {/* Category pill on image */}
+                    <span className="absolute bottom-3 left-3 bg-[#00C6D7]/90 text-[#0A1628] text-xs font-bold px-3 py-1 rounded-full backdrop-blur-sm">
+                      {work.label}
+                    </span>
+                    {/* Hover glow ring */}
+                    <div className="absolute inset-0 ring-0 group-hover:ring-2 ring-[#00C6D7]/40 rounded-t-2xl transition-all duration-300" />
                   </div>
                   <div className="p-6 flex-1 flex flex-col justify-between">
                     <h3 className="text-xl font-bold text-white mb-6 font-['Syne']">{work.title}</h3>
-                    <a 
-                      href="https://www.behance.net/muhammadsaeedjangda" 
-                      target="_blank" 
+                    <a
+                      href="https://www.behance.net/muhammadsaeedjangda"
+                      target="_blank"
                       rel="noopener noreferrer"
                       className="text-[#00C6D7] font-medium flex items-center gap-2 hover:text-[#00E5F0] transition-colors w-fit"
                     >
