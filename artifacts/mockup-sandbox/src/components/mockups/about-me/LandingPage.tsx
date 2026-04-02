@@ -81,12 +81,14 @@ export function LandingPage() {
               >
                 Book a 1:1 Call <ArrowRight size={18} />
               </a>
-              <button 
-                onClick={scrollToPortfolio}
+              <a 
+                href="https://www.behance.net/muhammadsaeedjangda"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="px-8 py-4 text-white font-medium hover:text-[#00C6D7] transition-colors flex items-center gap-2 w-full sm:w-auto justify-center"
               >
                 View My Work <ChevronRight size={18} />
-              </button>
+              </a>
             </div>
           </FadeInSection>
         </div>
