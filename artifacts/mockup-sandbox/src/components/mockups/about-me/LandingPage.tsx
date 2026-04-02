@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { ArrowRight, CheckCircle2, ChevronRight, Facebook, Linkedin, Mail, Monitor, PenTool, Share2 } from "lucide-react";
 
 function useIntersectionObserver() {
@@ -36,35 +36,100 @@ const FadeInSection = ({ children, className = "" }: { children: React.ReactNode
   );
 };
 
-export function LandingPage() {
-  const scrollToPortfolio = (e: React.MouseEvent) => {
-    e.preventDefault();
-    document.getElementById("portfolio")?.scrollIntoView({ behavior: "smooth" });
-  };
+// Animated floating particles
+type Particle = { id: number; x: number; y: number; size: number; duration: number; delay: number; drift: number; };
 
+function useParticles(count: number) {
+  const [particles, setParticles] = useState<Particle[]>([]);
+  useEffect(() => {
+    setParticles(
+      Array.from({ length: count }, (_, i) => ({
+        id: i,
+        x: Math.random() * 100,
+        y: 20 + Math.random() * 75,
+        size: 2 + Math.random() * 4,
+        duration: 5 + Math.random() * 8,
+        delay: Math.random() * 8,
+        drift: (Math.random() - 0.5) * 60,
+      }))
+    );
+  }, [count]);
+  return particles;
+}
+
+export function LandingPage() {
+  const particles = useParticles(22);
   return (
     <div className="min-h-screen bg-[#F4F8FB] text-[#0A1628] font-['DM_Sans']">
       {/* Hero Section */}
       <section className="relative min-h-[90vh] flex items-center justify-center hex-bg overflow-hidden text-white">
-        <div className="absolute top-6 right-6 lg:top-10 lg:right-10 flex items-center gap-2 bg-[#0A1628]/80 backdrop-blur px-4 py-2 rounded-full border border-[#00C6D7]/30">
+
+        {/* — Animated background layers — */}
+        {/* Glowing orbs */}
+        <div className="hero-orb hero-orb-1" />
+        <div className="hero-orb hero-orb-2" />
+        <div className="hero-orb hero-orb-3" />
+
+        {/* Subtle grid */}
+        <div className="grid-lines" />
+
+        {/* Aurora sweep beam */}
+        <div className="aurora-beam" />
+
+        {/* Scan line */}
+        <div className="scan-line" />
+
+        {/* Floating particles */}
+        {particles.map(p => (
+          <span
+            key={p.id}
+            className="particle"
+            style={{
+              left: `${p.x}%`,
+              top: `${p.y}%`,
+              width: `${p.size}px`,
+              height: `${p.size}px`,
+              opacity: 0.5 + Math.random() * 0.4,
+              animationDuration: `${p.duration}s`,
+              animationDelay: `${p.delay}s`,
+              ['--drift' as string]: `${p.drift}px`,
+            }}
+          />
+        ))}
+
+        {/* #OpenToWork badge */}
+        <div className="absolute top-6 right-6 lg:top-10 lg:right-10 flex items-center gap-2 bg-[#0A1628]/80 backdrop-blur px-4 py-2 rounded-full border border-[#00C6D7]/30 z-20">
           <div className="w-2.5 h-2.5 bg-green-500 rounded-full animate-pulse" />
           <span className="text-xs font-bold tracking-wider text-green-400">#OPENTOWORK</span>
         </div>
 
         <div className="container mx-auto px-6 relative z-10 flex flex-col items-center text-center mt-12 lg:mt-0">
           <FadeInSection className="mb-8 relative">
-            <div className="w-40 h-40 md:w-48 md:h-48 rounded-full p-1 bg-gradient-to-br from-[#00C6D7] to-[#00E5F0] relative z-10">
-              <img 
-                src="/__mockup/images/saeed-profile.png" 
-                alt="Muhammad Saeed Jangda" 
-                className="w-full h-full object-cover rounded-full bg-[#00C6D7]"
+            {/* Outer glow pulse */}
+            <div className="absolute inset-0 rounded-full bg-[#00E5F0] blur-3xl opacity-20 animate-pulse -z-10" />
+            {/* Rotating halo rings */}
+            <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+              <div className="photo-halo-outer w-full h-full">
+                <div className="photo-halo-dot" />
+              </div>
+            </div>
+            <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+              <div className="photo-halo-inner w-full h-full" />
+            </div>
+            {/* Profile photo */}
+            <div className="w-40 h-40 md:w-48 md:h-48 rounded-full p-[3px] relative z-10"
+              style={{ background: "linear-gradient(135deg, #00C6D7, #00E5F0, #006680, #00C6D7)", backgroundSize: "300% 300%", animation: "gradient-shift 4s ease infinite" }}>
+              <img
+                src="/__mockup/images/saeed-profile.png"
+                alt="Muhammad Saeed Jangda"
+                className="w-full h-full object-cover rounded-full"
               />
             </div>
-            <div className="absolute inset-0 bg-[#00E5F0] blur-3xl opacity-20 -z-10 rounded-full"></div>
           </FadeInSection>
 
           <FadeInSection>
-            <h1 className="text-4xl md:text-6xl lg:text-7xl font-['Syne'] font-bold mb-4 tracking-tight">
+            <h1 className="text-4xl md:text-6xl lg:text-7xl font-['Syne'] font-bold mb-4 tracking-tight"
+              style={{ textShadow: "0 0 60px rgba(0,198,215,0.25)" }}>
               Muhammad Saeed Jangda
             </h1>
             <h2 className="text-xl md:text-2xl text-[#00C6D7] font-medium mb-6">
