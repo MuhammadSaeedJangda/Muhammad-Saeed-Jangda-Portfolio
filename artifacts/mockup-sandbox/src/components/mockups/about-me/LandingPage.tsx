@@ -248,10 +248,41 @@ export function LandingPage() {
       </section>
 
       {/* Experience Timeline */}
-      <section className="py-24 bg-[#F4F8FB]">
-        <div className="container mx-auto px-6 max-w-4xl">
+      <section className="exp-bg py-32 overflow-hidden">
+        {/* Wave transition IN from white section above */}
+        <div className="wave-top">
+          <svg viewBox="0 0 1440 80" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style={{ display: "block", width: "100%", height: 80 }}>
+            <path d="M0,0 C360,80 1080,80 1440,0 L1440,0 L0,0 Z" fill="#ffffff" />
+          </svg>
+        </div>
+
+        {/* Animated background elements */}
+        <div className="exp-orb exp-orb-1" />
+        <div className="exp-orb exp-orb-2" />
+        <div className="exp-orb exp-orb-3" />
+        <div className="exp-grid" />
+
+        {/* Floating tiny sparks */}
+        {[...Array(10)].map((_, i) => (
+          <span key={i} className="particle" style={{
+            left: `${8 + i * 9}%`,
+            bottom: `${10 + (i % 4) * 20}%`,
+            width: `${2 + (i % 3)}px`,
+            height: `${2 + (i % 3)}px`,
+            opacity: 0.4,
+            animationDuration: `${6 + i * 1.2}s`,
+            animationDelay: `${i * 0.7}s`,
+            ['--drift' as string]: `${(i % 2 === 0 ? 1 : -1) * (15 + i * 4)}px`,
+          }} />
+        ))}
+
+        <div className="container mx-auto px-6 max-w-4xl relative z-10">
           <FadeInSection>
-            <h2 className="text-3xl md:text-5xl font-['Syne'] font-bold text-[#0A1628] mb-16 text-center">Experience</h2>
+            <div className="text-center mb-16">
+              <span className="text-xs font-bold tracking-[0.25em] text-[#00C6D7] uppercase mb-4 block">Career Journey</span>
+              <h2 className="text-3xl md:text-5xl font-['Syne'] font-bold text-white mb-4">Experience</h2>
+              <div className="w-16 h-1 bg-gradient-to-r from-transparent via-[#00C6D7] to-transparent mx-auto rounded-full" />
+            </div>
           </FadeInSection>
 
           <div className="space-y-12 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-[#00C6D7] before:to-transparent">
@@ -261,6 +292,7 @@ export function LandingPage() {
                 company: "Voice Bot-AI",
                 date: "Aug 2025 – Feb 2026",
                 location: "United Kingdom",
+                icon: "🇬🇧",
                 desc: "Led digital marketing, graphic design, SEO, and project management — ensuring campaigns run smoothly and strategies deliver real business growth."
               },
               {
@@ -268,6 +300,7 @@ export function LandingPage() {
                 company: "Digital Empowerment Network",
                 date: "Jul 2024 – Sep 2025",
                 location: "Islamabad",
+                icon: "🎨",
                 desc: "Led visual design operations for a national network, overseeing creative output and design team coordination."
               },
               {
@@ -275,6 +308,7 @@ export function LandingPage() {
                 company: "Value Stock and Commodities",
                 date: "Dec 2021 – Apr 2025",
                 location: "Karachi",
+                icon: "📈",
                 desc: "Created advertising posts for social media and managed brand social media accounts over 3+ years."
               },
               {
@@ -282,22 +316,34 @@ export function LandingPage() {
                 company: "Misbahi Foods",
                 date: "Jan 2020 – Mar 2024",
                 location: "Karachi",
+                icon: "🍽️",
                 desc: "Long-running role managing brand visuals and social presence across all platforms."
               }
             ].map((job, idx) => (
-              <FadeInSection key={idx} className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
-                <div className="flex items-center justify-center w-10 h-10 rounded-full border-4 border-[#F4F8FB] bg-[#00C6D7] shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 shadow-[0_0_15px_rgba(0,198,215,0.4)] z-10" />
-                <div className="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:border-[#00C6D7]/30 transition-colors">
+              <FadeInSection key={idx} className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
+                {/* Glowing timeline node */}
+                <div className="timeline-node flex items-center justify-center w-10 h-10 rounded-full bg-[#00C6D7] shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 shadow-[0_0_20px_rgba(0,198,215,0.6)] z-10 text-sm">
+                  {job.icon}
+                </div>
+                {/* Glassmorphic card */}
+                <div className="exp-card w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] p-6 rounded-2xl">
                   <div className="flex flex-col md:flex-row md:items-center justify-between mb-2">
-                    <h3 className="font-bold text-xl text-[#0A1628] font-['Syne']">{job.title}</h3>
-                    <span className="text-sm font-medium text-[#00C6D7] bg-[#00C6D7]/10 px-3 py-1 rounded-full mt-2 md:mt-0 w-fit">{job.date}</span>
+                    <h3 className="font-bold text-xl text-white font-['Syne']">{job.title}</h3>
+                    <span className="text-xs font-bold text-[#00C6D7] bg-[#00C6D7]/10 border border-[#00C6D7]/20 px-3 py-1 rounded-full mt-2 md:mt-0 w-fit tracking-wide">{job.date}</span>
                   </div>
-                  <div className="text-gray-500 font-medium mb-4">{job.company} <span className="mx-1">•</span> {job.location}</div>
-                  <p className="text-gray-600 leading-relaxed">{job.desc}</p>
+                  <div className="text-[#00C6D7]/70 font-medium mb-3 text-sm">{job.company} <span className="mx-1 opacity-40">•</span> {job.location}</div>
+                  <p className="text-gray-400 leading-relaxed text-sm">{job.desc}</p>
                 </div>
               </FadeInSection>
             ))}
           </div>
+        </div>
+
+        {/* Wave transition OUT to white portfolio section */}
+        <div className="wave-bottom">
+          <svg viewBox="0 0 1440 80" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style={{ display: "block", width: "100%", height: 80 }}>
+            <path d="M0,80 C360,0 1080,0 1440,80 L1440,80 L0,80 Z" fill="#ffffff" />
+          </svg>
         </div>
       </section>
 

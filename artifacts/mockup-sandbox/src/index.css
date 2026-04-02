@@ -196,6 +196,87 @@
   box-shadow: 0 0 20px rgba(0, 229, 240, 0.2);
 }
 
+/* ===== EXPERIENCE SECTION ===== */
+.exp-bg {
+  background-color: #060e1c;
+  position: relative;
+}
+.exp-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  pointer-events: none;
+  will-change: transform;
+}
+.exp-orb-1 {
+  width: 420px; height: 420px;
+  background: radial-gradient(circle, rgba(0,198,215,0.12) 0%, transparent 70%);
+  top: 0; left: -100px;
+  animation: orb-drift-1 14s ease-in-out infinite;
+}
+.exp-orb-2 {
+  width: 350px; height: 350px;
+  background: radial-gradient(circle, rgba(0,60,120,0.25) 0%, transparent 70%);
+  bottom: 0; right: -80px;
+  animation: orb-drift-2 18s ease-in-out infinite;
+}
+.exp-orb-3 {
+  width: 260px; height: 260px;
+  background: radial-gradient(circle, rgba(0,229,240,0.08) 0%, transparent 70%);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  animation: orb-drift-3 10s ease-in-out infinite;
+}
+.exp-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0,198,215,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,198,215,0.05) 1px, transparent 1px);
+  background-size: 50px 50px;
+  mask-image: radial-gradient(ellipse 90% 80% at 50% 50%, black 20%, transparent 100%);
+  pointer-events: none;
+  animation: grid-pulse 5s ease-in-out infinite;
+}
+/* wave dividers */
+.wave-top, .wave-bottom {
+  position: absolute;
+  left: 0; right: 0;
+  line-height: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+.wave-top { top: -2px; }
+.wave-bottom { bottom: -2px; }
+/* timeline node pulse */
+.timeline-node {
+  position: relative;
+}
+.timeline-node::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  background: rgba(0,198,215,0.25);
+  animation: node-pulse 2.5s ease-out infinite;
+}
+@keyframes node-pulse {
+  0%   { transform: scale(1); opacity: 0.7; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+/* experience card */
+.exp-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(0,198,215,0.15);
+  backdrop-filter: blur(8px);
+  transition: border-color 0.3s, background 0.3s, box-shadow 0.3s;
+}
+.exp-card:hover {
+  border-color: rgba(0,198,215,0.45);
+  background: rgba(0,198,215,0.06);
+  box-shadow: 0 0 30px rgba(0,198,215,0.1);
+}
+
 .fade-in-section {
   opacity: 0;
   transform: translateY(20px);
