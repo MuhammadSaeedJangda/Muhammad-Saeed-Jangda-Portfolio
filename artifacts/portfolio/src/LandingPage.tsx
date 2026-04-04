@@ -173,12 +173,11 @@ export default function LandingPage() {
             <Fade>
               <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold font-['Poppins'] leading-tight mb-6 max-w-5xl"
                 style={{ textShadow:"0 0 80px rgba(0,242,255,0.2)" }}>
-                We Help Businesses<br />
-                <span className="cyan-text">Turn Clicks Into Customers</span><br />
-                Through High-Impact Design & Strategy 🚀
+                Design That Sells.<br />
+                <span className="cyan-text">Strategy That Scales.</span>
               </h1>
               <p className="text-lg md:text-xl text-gray-400 max-w-3xl mx-auto mb-10 leading-relaxed">
-                Helping tech-forward brands turn bland identities into market leaders for <span className="text-white font-semibold">over 4 years</span>. Personally specialised in Branding — Agency-backed for full business growth.
+                Helping tech-forward brands turn bland identities into market leaders. High-impact Branding & Social Strategy backed by <span className="text-white font-semibold">Neuron Teck's</span> full-scale business support.
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
                 <a href="https://www.linkedin.com/in/muhammad-saeed-jangda/" target="_blank" rel="noopener noreferrer"
