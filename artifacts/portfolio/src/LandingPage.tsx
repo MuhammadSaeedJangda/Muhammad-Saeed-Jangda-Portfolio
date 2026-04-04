@@ -81,15 +81,6 @@ export default function LandingPage() {
     { label: "Ad Creatives",   img: "https://images.unsplash.com/photo-1563986768494-4dee2763ff3f?w=600&h=380&fit=crop&auto=format", tag: "Advertising" },
   ];
 
-  /* ── Process steps ── */
-  const process = [
-    { step: "Consultation", desc: "Unlock potential with a free, no-obligation strategy session to understand your goals." },
-    { step: "Proposal",     desc: "Get a tailored strategy proposal aligned with your vision and budget." },
-    { step: "Onboarding",   desc: "Smooth project kickoff with clear timelines and expectations." },
-    { step: "Game Plan",    desc: "Develop a clear roadmap for your digital success." },
-    { step: "Ongoing Growth", desc: "Continuous campaign execution, reporting, and optimisation." },
-  ];
-
   return (
     <>
       {/* ── Custom Cursor ── */}
@@ -376,35 +367,80 @@ export default function LandingPage() {
 
         {/* ── PROCESS ── */}
         <section id="process" className="py-28 bg-[#0A1628] relative overflow-hidden">
-          <div className="absolute inset-0 grid-lines opacity-50" />
+          <div className="absolute inset-0 grid-lines opacity-40" />
+          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] rounded-full bg-[#00F2FF]/5 blur-[120px] pointer-events-none" />
           <div className="max-w-6xl mx-auto px-6 relative z-10">
             <Fade>
-              <div className="text-center mb-16">
+              <div className="text-center mb-20">
                 <span className="text-xs font-bold tracking-[0.3em] text-[#00F2FF] uppercase mb-3 block">How We Work</span>
-                <h2 className="text-3xl md:text-5xl font-bold font-['Poppins']">Process — <span className="cyan-text">From Idea to Success</span></h2>
+                <h2 className="text-3xl md:text-5xl font-bold font-['Poppins']">From Idea <span className="cyan-text">to Success</span></h2>
+                <p className="text-gray-400 mt-4 max-w-xl mx-auto">A proven 5-stage process designed to deliver results at every step — from the first call to ongoing growth.</p>
               </div>
             </Fade>
 
-            {/* Tree image */}
-            <Fade className="mb-16">
-              <div className="rounded-2xl overflow-hidden border border-[#00F2FF]/15 bg-white/5 p-4">
-                <img src="/process-tree.png" alt="Process From Idea to Success" className="w-full h-auto object-contain rounded-xl" />
-              </div>
-            </Fade>
-
-            {/* Step cards */}
-            <div className="grid md:grid-cols-5 gap-4">
-              {process.map((p, i) => (
-                <Fade key={i}>
-                  <div className="glass-card p-5 text-center relative">
-                    <div className="w-10 h-10 rounded-full bg-[#00F2FF] text-[#0A1628] font-bold text-sm flex items-center justify-center mx-auto mb-4 shadow-[0_0_15px_rgba(0,242,255,0.5)]">
-                      {i + 1}
-                    </div>
-                    <h4 className="font-bold text-white font-['Poppins'] mb-2">{p.step}</h4>
-                    <p className="text-gray-400 text-xs leading-relaxed">{p.desc}</p>
-                    {i < process.length - 1 && (
-                      <div className="hidden md:block absolute top-8 -right-2 w-4 h-[2px] bg-gradient-to-r from-[#00F2FF]/40 to-[#00F2FF]/10" />
+            {/* Desktop: horizontal timeline */}
+            <div className="hidden md:block">
+              {/* Connector line */}
+              <div className="relative flex items-start justify-between mb-0">
+                {[
+                  { num:"01", step:"Consultation",   icon:"💬", desc:"Unlock potential with a free strategy session to understand your goals and vision." },
+                  { num:"02", step:"Proposal",       icon:"📋", desc:"Receive a tailored strategy aligned with your vision and budget — no fluff." },
+                  { num:"03", step:"Onboarding",     icon:"🚀", desc:"A smooth project kickoff with clear timelines, deliverables, and expectations." },
+                  { num:"04", step:"Game Plan",      icon:"🗺️", desc:"Developing a clear roadmap for digital success, step by step." },
+                  { num:"05", step:"Ongoing Growth", icon:"📈", desc:"Continuous execution, reporting, and optimisation for lasting results." },
+                ].map((s, i, arr) => (
+                  <React.Fragment key={i}>
+                    <Fade className="flex flex-col items-center text-center" style={{ width: "18%" }}>
+                      {/* Number bubble */}
+                      <div className="relative mb-6">
+                        <div className="w-16 h-16 rounded-full bg-[#0A1628] border-2 border-[#00F2FF] flex items-center justify-center text-2xl shadow-[0_0_24px_rgba(0,242,255,0.35)] z-10 relative">
+                          {s.icon}
+                        </div>
+                        <div className="absolute -top-1 -right-1 w-6 h-6 rounded-full bg-[#00F2FF] flex items-center justify-center text-[10px] font-black text-[#0A1628]">{s.num}</div>
+                      </div>
+                      <h4 className="font-bold text-white font-['Poppins'] text-base mb-2 cyan-text">{s.step}</h4>
+                      <p className="text-gray-400 text-sm leading-relaxed">{s.desc}</p>
+                    </Fade>
+                    {/* Arrow connector */}
+                    {i < arr.length - 1 && (
+                      <div className="flex items-center mt-8 shrink-0" style={{ width: "2.5%" }}>
+                        <div className="w-full h-[1px] bg-gradient-to-r from-[#00F2FF]/60 to-[#00F2FF]/20" />
+                        <svg width="8" height="12" viewBox="0 0 8 12" fill="none" className="shrink-0 -ml-px">
+                          <path d="M1 1l6 5-6 5" stroke="#00F2FF" strokeOpacity="0.6" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                        </svg>
+                      </div>
                     )}
+                  </React.Fragment>
+                ))}
+              </div>
+            </div>
+
+            {/* Mobile: vertical timeline */}
+            <div className="md:hidden space-y-0">
+              {[
+                { num:"01", step:"Consultation",   icon:"💬", desc:"Unlock potential with a free strategy session to understand your goals and vision." },
+                { num:"02", step:"Proposal",       icon:"📋", desc:"Receive a tailored strategy aligned with your vision and budget — no fluff." },
+                { num:"03", step:"Onboarding",     icon:"🚀", desc:"A smooth project kickoff with clear timelines, deliverables, and expectations." },
+                { num:"04", step:"Game Plan",      icon:"🗺️", desc:"Developing a clear roadmap for digital success, step by step." },
+                { num:"05", step:"Ongoing Growth", icon:"📈", desc:"Continuous execution, reporting, and optimisation for lasting results." },
+              ].map((s, i, arr) => (
+                <Fade key={i}>
+                  <div className="flex gap-4">
+                    {/* Left column: bubble + line */}
+                    <div className="flex flex-col items-center">
+                      <div className="relative shrink-0">
+                        <div className="w-14 h-14 rounded-full bg-[#0A1628] border-2 border-[#00F2FF] flex items-center justify-center text-xl shadow-[0_0_18px_rgba(0,242,255,0.3)]">
+                          {s.icon}
+                        </div>
+                        <div className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-[#00F2FF] flex items-center justify-center text-[9px] font-black text-[#0A1628]">{s.num}</div>
+                      </div>
+                      {i < arr.length - 1 && <div className="w-[1px] flex-1 bg-gradient-to-b from-[#00F2FF]/50 to-[#00F2FF]/10 my-2 min-h-[40px]" />}
+                    </div>
+                    {/* Right column: content */}
+                    <div className="pb-8 pt-1">
+                      <h4 className="font-bold text-[#00F2FF] font-['Poppins'] text-base mb-1">{s.step}</h4>
+                      <p className="text-gray-400 text-sm leading-relaxed">{s.desc}</p>
+                    </div>
                   </div>
                 </Fade>
               ))}
