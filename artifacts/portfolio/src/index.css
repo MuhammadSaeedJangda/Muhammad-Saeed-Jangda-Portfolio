@@ -188,6 +188,13 @@
 }
 .stat-card:hover { border-color:rgba(0,242,255,0.4);background:rgba(0,242,255,0.08); }
 
+/* ── LOGOS MARQUEE ── */
+.logos-track {
+  animation: carouselScroll 28s linear infinite;
+  width: max-content;
+}
+.logos-track:hover { animation-play-state: paused; }
+
 /* ── WORK CAROUSEL ── */
 .carousel-track {
   animation: carouselScroll 35s linear infinite;

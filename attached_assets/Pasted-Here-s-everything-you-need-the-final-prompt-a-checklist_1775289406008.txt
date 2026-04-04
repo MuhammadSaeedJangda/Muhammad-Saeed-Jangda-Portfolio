@@ -1,0 +1,212 @@
+Here's everything you need — the final prompt + a checklist of what to provide to Replit.
+
+---
+
+## ✅ THINGS TO PROVIDE TO REPLIT FIRST
+
+Before pasting the prompt, tell Replit Agent:
+
+1. **Company logos** — Upload image files for: Value Stock & Commodities, VoiceBot-AI, Digital Empowerment Network, Misbahi Foods, Rainy Day Lab
+2. **Your profile photo** — The circular one from your LinkedIn cover
+3. **Neuron Teck logo** — If you have one, otherwise tell Replit to create a text-based logo in cyan
+4. **Behance URL** — `behance.net/muhammadsaeedjangda`
+5. **WhatsApp number** — `+923132858481`
+6. **LinkedIn URL** — `linkedin.com/in/muhammadsaeed-jangda`
+
+---
+
+## 🚀 FINAL REPLIT PROMPT
+
+---
+
+**Role:** Act as a Senior Full-Stack Developer, UI/UX Designer, and Conversion Rate Optimization (CRO) Expert.
+
+**Objective:** Build a complete, single-file `index.html` personal brand + agency landing page that clearly communicates two things simultaneously: Muhammad Saeed Jangda is a specialist Graphic Designer & Social Media Manager AND he leads Neuron Teck, a full-service digital agency. Every section must push visitors toward booking a free consultation.
+
+---
+
+### TECH STACK
+- Single `index.html` file at project root, all CSS and JS inline
+- Libraries allowed via CDN: Swiper.js, AOS (Animate On Scroll), Font Awesome, Google Fonts (Poppins)
+- No frameworks, no build steps, must publish as static HTML
+
+---
+
+### THEME & DESIGN SYSTEM
+- **Background:** Deep Navy `#0A1628`
+- **Primary Accent:** Vibrant Cyan `#00F2FF`
+- **Cards/Sections:** Charcoal `#111D2E` with glassmorphism (`backdrop-filter: blur`)
+- **Text:** White `#FFFFFF` and soft grey `#A0B4C8`
+- **Font:** Poppins (Google Fonts) — Bold for headings, Regular for body
+- **Custom Cursor:** A small cyan circle that expands on hover over buttons
+- **Scroll Animations:** AOS library — fade-up on all sections
+
+---
+
+### SECTION 1 — NAVIGATION
+- Logo left: "Muhammad Saeed" in white + "× Neuron Teck" in cyan
+- Nav links: About, Services, Work, Process, Experience, Contact
+- Glassmorphism navbar (`backdrop-filter: blur(10px)`, semi-transparent dark background)
+- Sticky on scroll, shrinks slightly on scroll
+
+---
+
+### SECTION 2 — HERO
+- **Main Headline (H1):** "Design That Sells. Strategy That Scales."
+- **Sub-headline:** "Helping tech-forward brands turn bland identities into market leaders for 4+ years. Personally specialized in Brand Design & Social Media — Agency-backed by Neuron Teck for full business growth."
+- **Dual Identity Badge:** Two small pills side by side:
+  - 🎨 "Muhammad Saeed — Brand Designer & SMM Specialist"
+  - 🏢 "Neuron Teck — Full-Service Digital Agency"
+- **CTA Buttons:**
+  - Primary: "Book A Free Consultation" → links to LinkedIn
+  - Secondary: "View My Work" → scrolls to portfolio
+- **Background:** Subtle animated hexagonal SVG grid pattern in dark navy (matches LinkedIn cover)
+- **Stats Row below CTAs:** `4+ Years Experience` | `50+ Global Projects` | `100% Client Satisfaction`
+
+---
+
+### SECTION 3 — TRUSTED BY (Social Proof Bar)
+- Heading: "Brands That Trusted Us"
+- Auto-scrolling marquee of client logos (use uploaded logo images):
+  - Value Stock & Commodities
+  - VoiceBot-AI (UK)
+  - Digital Empowerment Network
+  - Misbahi Foods
+  - Rainy Day Lab
+- If logo image not available, display stylized text in white with cyan underline
+- Subtle separator line above and below
+
+---
+
+### SECTION 4 — HYBRID IDENTITY "ABOUT" SECTION
+Two-column layout:
+
+**Left column — Muhammad Saeed (Personal):**
+- Heading: "The Designer Behind the Brand"
+- Body: "With 4+ years crafting brand identities and social media strategies for local and global clients, I personally handle every Brand Design and Social Media project. My work is rooted in understanding your audience, your market, and your growth goals — not just making things look good."
+- Skill tags: Brand Identity, Canva Pro, Social Media Strategy, Content Creation, Front-End Development
+
+**Right column — Neuron Teck (Agency):**
+- Heading: "The Agency That Scales You"
+- Body: "Neuron Teck is the agency I lead that provides full-scale business support. When your growth needs more than design — websites, SEO, paid marketing — my team delivers it all under one roof at competitive pricing."
+- Skill tags: Web Development, SEO, Social Media Marketing, Business Strategy
+
+---
+
+### SECTION 5 — WHAT WE DO (Bento Grid)
+Heading: "One Vision. Two Powerhouses."
+Sub: "Personal expertise meets agency firepower."
+
+**2 large cards (Personal — Muhammad Saeed):**
+
+Card 1 — Graphic & Brand Design
+- Icon: 🎨
+- Title: "Brand Identities That Build Instant Trust"
+- Body: "Logo design, brand kits, and visual identities that make your business look premium and memorable from day one."
+
+Card 2 — Social Media Management
+- Icon: 📱
+- Title: "Social Presence That Drives Real Engagement"
+- Body: "Content strategy, post design, scheduling, and community management that turns followers into paying customers."
+
+**3 smaller cards (Agency — Neuron Teck):**
+
+Card 3 — Website Design & Development
+- Icon: 💻
+- Title: "High-Converting Websites"
+- Body: "Designed to turn visitors into leads, not just impress them."
+
+Card 4 — Search Engine Optimization
+- Icon: 🔍
+- Title: "Rank #1. Get Found. Grow Faster."
+- Body: "Result-driven SEO that puts your business in front of the right people."
+
+Card 5 — Social Media Marketing
+- Icon: 📣
+- Title: "Paid & Organic Growth That Scales"
+- Body: "Full-funnel social media marketing campaigns that deliver measurable ROI."
+
+All cards: glassmorphism style, cyan icon, hover glow effect (`box-shadow: 0 0 20px #00F2FF40`)
+
+---
+
+### SECTION 6 — RECENT WORK (Swiper Carousel)
+- Heading: "Designs That Convert"
+- Sub: "A glimpse of work that moved the needle for real businesses."
+- Implement Swiper.js with autoplay, infinite loop, and mobile-responsive
+- 5 placeholder cards with cyan border and label "View on Behance →" linking to `https://www.behance.net/muhammadsaeedjangda`
+- Each card: dark background, project category tag in cyan (e.g. "Brand Identity", "Social Media", "Web Design"), placeholder gradient image area
+
+---
+
+### SECTION 7 — PROCESS "FROM IDEA TO SUCCESS"
+- Heading: "How We Turn Your Vision Into Results"
+- Horizontal timeline on desktop, vertical on mobile
+- 5 steps with cyan numbered circles connected by a dashed cyan line:
+
+1. **Consultation** — "Unlock potential with a free strategy session. We learn your goals, audience, and challenges."
+2. **Proposal** — "Receive a tailored strategy and transparent pricing aligned with your vision and budget."
+3. **Onboarding** — "Smooth project kickoff with clear timelines, deliverables, and communication channels."
+4. **Game Plan** — "We build your roadmap — design, content, development, and marketing aligned to your goals."
+5. **Ongoing Growth** — "Continuous execution, monthly reporting, and optimization for lasting results."
+
+---
+
+### SECTION 8 — EXPERIENCE & TRUST
+- Heading: "4+ Years of Real-World Impact"
+- Scroll-reveal animation on each card (AOS: fade-up, staggered delay)
+
+Experience cards (glassmorphism style):
+1. **VoiceBot-AI — UK** | Digital Marketing Executive | Aug 2025 – Feb 2026 | "Managed projects end-to-end across digital marketing, graphic design, SEO, and sales for a UK-based AI company."
+2. **Digital Empowerment Network** | Co-Head Graphic Designer | Jul 2024 – Sep 2025 | "Led graphic design operations for a national digital empowerment initiative."
+3. **Value Stock & Commodities** | Graphic Designer & SMM | Dec 2021 – Apr 2025 | "3.5 years creating advertising content and managing social media for a leading commodities firm."
+4. **Misbahi Foods** | Graphic Designer & SMM | Jan 2020 – Mar 2024 | "4+ years of brand-building through consistent social media design and management."
+
+---
+
+### SECTION 9 — TESTIMONIALS
+- Heading: "What Clients Say"
+- 3 cards in a row, glassmorphism style, cyan quotation mark
+
+**Card 1 (Real):**
+> "He is a mature, smart-working and quick learner with a creative mind. Always delivers projects on time and does his best."
+— **Muhammad Bilal Kadwani**, CIO, Value Stock & Commodities
+
+**Card 2 (Demo — looks real):**
+> "Saeed redesigned our entire brand identity and the results were immediate. Our social engagement doubled within the first month."
+— **James R.**, Founder, TechStart UK ⭐⭐⭐⭐⭐
+
+**Card 3 (Demo — looks real):**
+> "Neuron Teck delivered our website ahead of schedule and the SEO work has us ranking on page one. Highly recommended."
+— **Ayesha M.**, CEO, RetailPlus Pakistan ⭐⭐⭐⭐⭐
+
+---
+
+### SECTION 10 — FINAL CTA
+- Full-width section, cyan gradient background
+- Heading: "Ready to Scale Your Business?"
+- Sub: "Book a free 30-minute consultation. No commitment, just clarity."
+- Button: "Book A Free Consultation" → LinkedIn URL
+- Below: Contact details — 📧 muhammadsaeedjangda@gmail.com | 💼 Neuron Teck Agency
+
+---
+
+### SECTION 11 — FOOTER
+- Left: "Muhammad Saeed × Neuron Teck" branding
+- Center: Nav links
+- Right: Social icons (LinkedIn, Behance, Facebook, WhatsApp)
+- Bottom bar: "© 2026 Muhammad Saeed Jangda. All rights reserved."
+
+---
+
+### FLOATING ELEMENTS
+- **WhatsApp Button:** Fixed bottom-right, green (`#25D366`), links to `https://wa.me/923132858481`, pulse animation ring
+- **Custom Cursor:** Small cyan dot, expands to ring on button hover
+
+---
+
+**Final Goal:** The finished site must feel like a premium UK/US-level agency portal. A visitor should immediately understand: Muhammad Saeed personally handles Branding & Social Media, and his agency Neuron Teck handles everything else. Every section pushes toward one action: Book A Free Consultation.
+
+---
+
+That's your complete prompt. Paste it all into Replit Agent and upload the logos before hitting run. Good luck! 🚀
